@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $product->name }} - Unggul Marketplace</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23427AB5'><path d='M19 7h-3V6a4 4 0 0 0-8 0v1H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm-9-1a2 2 0 0 1 4 0v1h-4V6zm9 14H5V9h14v11z'/></svg>">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23427AB5'><path d='M19 7h-3V6a4 4 0 0 0-8 0v1H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm-9-1a2 2 0 0 1 4 0v1h-4V6zm9 14H5V9h14v11z'/></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
@@ -55,10 +56,8 @@
                     <div class="absolute top-12 left-12 z-20">
                         <a href="{{ route('catalog') }}"
                             class="flex items-center justify-center w-14 h-14 bg-white/90 backdrop-blur-xl border border-white/40 text-slate-700 hover:bg-[#427AB5] hover:text-white rounded-[1.25rem] transition-all duration-500 shadow-2xl shadow-slate-900/10 group">
-
                             <i
                                 class="fa-solid fa-arrow-left text-xl transition-transform duration-500 group-hover:-translate-x-1.5"></i>
-
                         </a>
                     </div>
 
@@ -69,6 +68,14 @@
                 </div>
 
                 <div class="p-8 lg:p-12 flex flex-col justify-center">
+                    <div class="mb-4">
+                        <span
+                            class="inline-flex items-center px-4 py-2 rounded-xl bg-[#427AB5]/10 text-[#427AB5] text-xs font-bold uppercase tracking-widest border border-[#427AB5]/20">
+                            <i class="fa-solid fa-tag mr-2 text-[10px]"></i>
+                            {{ $product->category->name ?? 'Uncategorized' }}
+                        </span>
+                    </div>
+
                     <h1 class="text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-800 leading-tight mb-5">
                         {{ $product->name }}
                     </h1>

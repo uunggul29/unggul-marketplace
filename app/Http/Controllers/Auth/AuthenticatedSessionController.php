@@ -34,7 +34,7 @@ class AuthenticatedSessionController extends Controller
         }
 
         // Jika User biasa, arahkan ke Katalog (Halaman Utama)
-        return redirect()->intended(route('catalog'));
+        return redirect()->intended(route('home'));
     }
 
     /**

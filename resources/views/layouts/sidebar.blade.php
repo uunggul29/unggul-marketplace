@@ -1,4 +1,5 @@
-<aside class="w-64 bg-[#427AB5] text-white hidden lg:flex flex-col sticky top-0 h-screen">
+<aside
+    class="w-64 min-w-[16rem] max-w-[16rem] flex-shrink-0 bg-[#427AB5] text-white hidden lg:flex flex-col sticky top-0 h-screen">
 
     <!-- Logo -->
     <div class="p-6 border-b border-white/10">
@@ -23,7 +24,6 @@
 
     <!-- Menu -->
     <nav class="flex-1 px-4 py-6">
-
         <div class="space-y-2">
 
             <!-- Profile -->
@@ -77,8 +77,38 @@
                 <span>Katalog</span>
             </a>
 
-        </div>
+            <!-- Kategori -->
+            <a href="{{ route('admin.category') }}"
+                class="flex items-center gap-3 px-4 py-3 rounded-2xl font-medium text-sm transition-all duration-300
+    {{ Request::is('admin/category*')
+        ? 'bg-white text-[#427AB5] shadow-lg'
+        : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
 
+                <div
+                    class="w-10 h-10 rounded-xl flex items-center justify-center
+        {{ Request::is('admin/category*') ? 'bg-[#427AB5]/10' : 'bg-white/10' }}">
+                    <i class="fa-solid fa-tags text-sm"></i>
+                </div>
+
+                <span>Kategori</span>
+            </a>
+
+            <!-- Pengguna -->
+            <a href="{{ route('admin.users') }}"
+                class="flex items-center gap-3 px-4 py-3 rounded-2xl font-medium text-sm transition-all duration-300
+    {{ Request::is('admin/users*')
+        ? 'bg-white text-[#427AB5] shadow-lg'
+        : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+
+                <div
+                    class="w-10 h-10 rounded-xl flex items-center justify-center
+        {{ Request::is('admin/users*') ? 'bg-[#427AB5]/10' : 'bg-white/10' }}">
+                    <i class="fa-solid fa-users text-sm"></i>
+                </div>
+                <span>Pengguna</span>
+            </a>
+
+        </div>
     </nav>
 
     <!-- Logout -->
@@ -89,11 +119,8 @@
 
             <button type="submit"
                 class="w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-red-500 text-white py-3 rounded-2xl text-sm font-semibold transition-all duration-300">
-
                 <i class="fa-solid fa-right-from-bracket text-sm"></i>
-
                 <span>Keluar</span>
-
             </button>
         </form>
 

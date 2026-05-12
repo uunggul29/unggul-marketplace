@@ -92,17 +92,24 @@ class PaymentController extends Controller
         }
     }
 
-    public function success()
+    public function success(Request $request)
     {
         /** @var \App\Models\User $user */
         $user = Auth::user();
 
-        // 1. Kosongkan keranjang segera setelah user mendarat di halaman sukses
+        // Ambil order_id dari URL (Midtrans mengirim ini via GET)
+        $orderId = $request->get('order_id');
+
+        if ($orderId) {
+            $order = Order::where('number', $orderId)->first();
+            if ($order) {
+                // Kita bisa paksa status menjadi paid di sini
+                // karena user hanya sampai ke route ini jika proses di Snap selesai
+                $order->update(['status' => 'paid']);
+            }
+        }
+
         $user->carts()->delete();
-
-        // 2. Ambil order terakhir untuk ditampilkan di UI
-        $order = $user->orders()->latest()->first();
-
         return view('success', compact('order'));
     }
 

@@ -2,13 +2,15 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\Admin\CategoryController; // Perbaikan namespace
+use App\Http\Controllers\Admin\UserController;     // Perbaikan namespace
 use App\Http\Controllers\PaymentController;
 use App\Models\Product;
 use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| 1. Public Routes (Bisa diakses siapa saja)
+| 1. Public Routes
 |--------------------------------------------------------------------------
 */
 Route::get('/', function () {
@@ -28,7 +30,7 @@ Route::get('/about', function () {
 
 /*
 |--------------------------------------------------------------------------
-| 2. User Routes (Hanya untuk yang sudah Login)
+| 2. User Routes (Auth Required)
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth'])->group(function () {
@@ -52,23 +54,35 @@ Route::middleware(['auth'])->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| 3. Admin Routes (Hanya untuk Admin)
+| 3. Admin Routes (Admin Middleware)
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
 
-    Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+    Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
 
     Route::get('/profile', function () {
         return view('admin.profile');
-    })->name('admin.profile');
+    })->name('profile');
 
-    // Manajemen Produk
-    Route::get('/catalog', [AdminController::class, 'index'])->name('admin.catalog');
-    Route::post('/product', [AdminController::class, 'store'])->name('admin.store');
-    Route::put('/product/{id}', [AdminController::class, 'update'])->name('admin.update');
-    Route::delete('/product/{id}', [AdminController::class, 'destroy'])->name('admin.destroy');
+    // Manajemen Produk (Menggunakan AdminController)
+    Route::get('/catalog', [AdminController::class, 'index'])->name('catalog');
+    Route::post('/product', [AdminController::class, 'store'])->name('store');
+    Route::put('/product/{id}', [AdminController::class, 'update'])->name('update');
+    Route::delete('/product/{id}', [AdminController::class, 'destroy'])->name('destroy');
+
+    // Manajemen Pengguna (Menggunakan UserController)
+    Route::get('/users', [UserController::class, 'index'])->name('users');
+    Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
+    Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
+
+    // Manajemen Kategori (Menggunakan CategoryController)
+    Route::get('/categories', [CategoryController::class, 'index'])->name('category');
+    Route::post('/categories', [CategoryController::class, 'store'])->name('category.store');
+    Route::put('/categories/{id}', [CategoryController::class, 'update'])->name('category.update');
+    Route::delete('/categories/{id}', [CategoryController::class, 'destroy'])->name('category.destroy');
 });
+
 
 /*
 |--------------------------------------------------------------------------

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -17,7 +18,7 @@ class AdminController extends Controller
     {
         $search = $request->input('search');
 
-        // Mengambil produk dengan filter pencarian jika ada
+        $categories = Category::all();
         $products = Product::when($search, function ($query, $search) {
             return $query->where('name', 'like', '%' . $search . '%');
         })
@@ -26,7 +27,7 @@ class AdminController extends Controller
 
         // Cek jika request datang dari halaman admin atau katalog publik
         if ($request->routeIs('admin.catalog')) {
-            return view('admin.catalog', compact('products'));
+            return view('admin.catalog', compact('products', 'categories'));
         }
 
         return view('catalog', compact('products'));
@@ -39,6 +40,7 @@ class AdminController extends Controller
             'name' => 'required',
             'price' => 'required|numeric',
             'image' => 'required|image|mimes:jpeg,png,jpg|max:2048',
+            'category_id' => 'nullable',
             'description' => 'required'
         ]);
 
@@ -55,7 +57,8 @@ class AdminController extends Controller
             'name' => $request->name,
             'description' => $request->description,
             'price' => $request->price,
-            'image' => $imageUrl, // Sekarang variabel ini pasti ada isinya (atau null)
+            'image' => $imageUrl,
+            'category_id' => $request->category_id,
         ]);
 
         return redirect()->back()->with('success', 'Produk berhasil ditambahkan!');
@@ -69,15 +72,15 @@ class AdminController extends Controller
             'name' => 'required',
             'price' => 'required|numeric',
             'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'category_id' => 'required', // Sebaiknya required agar tidak kosong
             'description' => 'required'
         ]);
 
-        $data = $request->only(['name', 'price', 'description']);
+        // Ambil semua data termasuk category_id
+        $data = $request->only(['name', 'price', 'description', 'category_id']);
 
         if ($request->hasFile('image')) {
-            // Hapus foto lama dari storage agar tidak jadi sampah
             if ($product->image) {
-                // Kita hilangkan '/storage/' dari string untuk mendapatkan path aslinya
                 $oldPath = str_replace('/storage/', '', $product->image);
                 Storage::disk('public')->delete($oldPath);
             }
